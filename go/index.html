@@ -19,9 +19,9 @@
                    under Campaigns. Copy the value from App Store Connect, do not guess it.
     AUTO_REDIRECT  false (default) = show the page with the matching button first.
                    true = send phones straight to their store after 0.6 s (the buttons stay as a fallback).
-  The source name comes from the link itself: .../go/?src=tiktok_tr, ?src=instagram_tr, ?src=ig_story_tr, ?src=pinterest_b01 (default "bio").
-  Google Play gets it as utm_source=tiktok | instagram | pinterest (from the start of the name), utm_medium=bio | story | pin,
-  utm_campaign=<source> (Play Console > Acquisition reports). One page serves TikTok, Instagram and Pinterest.
+  The source name comes from the link itself: .../go/?src=tiktok_tr, ?src=instagram_tr, ?src=ig_story_tr, ?src=pinterest_b01, ?src=x_bio, ?src=yt_channel (default "bio").
+  Google Play gets it as utm_source=tiktok | instagram | pinterest | x | youtube (from the start of the name), utm_medium=bio | story | pin,
+  utm_campaign=<source> (Play Console > Acquisition reports). One page serves TikTok, Instagram, Pinterest, X and YouTube.
 -->
 <style>
   :root {
@@ -83,7 +83,7 @@
 </main>
 <script>
 (function () {
-  var APPLE_PT = '';          // App Store Connect provider id (leave empty if unsure)
+  var APPLE_PT = '128777254'; // App Store Connect provider id (leave empty if unsure)
   var AUTO_REDIRECT = false;  // true: phones go straight to their store
   var DEFAULT_SOURCE = 'bio';
 
@@ -92,7 +92,7 @@
   var ios = document.getElementById('ios'), android = document.getElementById('android');
 
   // Store links with the stores' own campaign parameters (counted in total; nobody is identified).
-  var source = /^(ig|instagram)/i.test(src) ? 'instagram' : /^tiktok/i.test(src) ? 'tiktok' : /^(pin|pinterest)/i.test(src) ? 'pinterest' : 'social';
+  var source = /^(ig|instagram)/i.test(src) ? 'instagram' : /^tiktok/i.test(src) ? 'tiktok' : /^(pin|pinterest)/i.test(src) ? 'pinterest' : /^(x_|x$|twitter)/i.test(src) ? 'x' : /^(yt|youtube)/i.test(src) ? 'youtube' : 'social';
   var medium = /story/i.test(src) ? 'story' : source === 'pinterest' ? 'pin' : 'bio';
   var play = 'https://play.google.com/store/apps/details?id=com.lugalvault.boyacanlandir&referrer=' +
     encodeURIComponent('utm_source=' + source + '&utm_medium=' + medium + '&utm_campaign=' + src);
